@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bedrock Error Helper</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AWS Bedrock + розпізнавання запитів</p>
+          <h1>Bedrock Error Helper</h1>
+          <p class="hero-copy">
+            Введіть помилку з програми, а backend відправить її до AWS Bedrock і поверне
+            розпізнаний тип запиту з рекомендацією щодо виправлення.
+          </p>
+        </div>
+        <div class="status-panel" id="healthStatus">Перевірка сервера...</div>
+      </section>
+
+      <section class="workspace">
+        <form class="input-panel" id="errorForm">
+          <label for="errorMessage">Текст помилки</label>
+          <textarea
+            id="errorMessage"
+            name="errorMessage"
+            required
+            rows="9"
+            placeholder="Наприклад: TypeError: Cannot read properties of undefined (reading 'name')"
+          ></textarea>
+
+          <label for="context">Контекст</label>
+          <textarea
+            id="context"
+            name="context"
+            rows="5"
+            placeholder="Наприклад: React Native екран профілю падає після відкриття користувача"
+          ></textarea>
+
+          <div class="sample-row" aria-label="Приклади помилок">
+            <button type="button" data-sample="runtime">Runtime</button>
+            <button type="button" data-sample="network">API</button>
+            <button type="button" data-sample="build">Build</button>
+          </div>
+
+          <button class="primary-button" type="submit" id="submitButton">
+            Проаналізувати через Bedrock
+          </button>
+        </form>
+
+        <section class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="empty-state">
+            <p class="eyebrow">Результат</p>
+            <h2>Тут зʼявиться рекомендація</h2>
+            <p>
+              Після відправки ви побачите розпізнаний тип запиту, важливість, ймовірну
+              причину та конкретні кроки виправлення.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
